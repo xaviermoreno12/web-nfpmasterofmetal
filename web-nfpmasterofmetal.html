@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFP Master of Metal — Herrería Artesanal | Necochea</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #101010;
+    --dark2: #181818;
+    --dark3: #202020;
+    --gray: #282828;
+    --gray2: #363636;
+    --text: #f0f0f0;
+    --text2: #999999;
+    --red: #cc0000;
+    --red2: #e60000;
+    --red3: #ff1a1a;
+    --red-glow: rgba(204,0,0,0.35);
+    --metal: #888888;
+    --metal2: #bbbbbb;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 48px;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 2px solid rgba(204,0,0,0.3);
+    transition: all 0.3s;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .nav-logo-img {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--red);
+    box-shadow: 0 0 12px var(--red-glow);
+  }
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .nav-logo-text span { color: var(--red); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red2); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 110px 48px 80px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 70% 50%, rgba(204,0,0,0.08) 0%, transparent 55%), var(--black);
+  }
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 20vw, 320px);
+    color: rgba(204,0,0,0.04);
+    letter-spacing: 8px;
+    user-select: none;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1120px; width: 100%;
+  }
+
+  /* IG CARD */
+  .ig-card {
+    background: var(--dark2);
+    border: 1px solid rgba(204,0,0,0.2);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 0 80px rgba(204,0,0,0.06), 0 24px 60px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+  }
+  .ig-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--red), #ff4444, var(--red));
+    background-size: 200%; animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { 0%{background-position:0 0} 100%{background-position:200% 0} }
+
+  .ig-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .profile-ring {
+    position: relative; width: 76px; height: 76px; flex-shrink: 0;
+  }
+  .profile-ring::before {
+    content: '';
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(var(--red), #ff4444, var(--red2), #cc0000, var(--red));
+    animation: spin 5s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .profile-ring::after {
+    content: ''; position: absolute; inset: 1px;
+    border-radius: 50%; background: var(--dark2);
+  }
+  .profile-ring img {
+    position: absolute; inset: 4px;
+    border-radius: 50%;
+    width: calc(100% - 8px); height: calc(100% - 8px);
+    object-fit: cover; z-index: 1;
+  }
+  .profile-info { flex: 1; }
+  .profile-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--white);
+    display: flex; align-items: center; gap: 7px;
+    margin-bottom: 3px;
+  }
+  .verified-badge {
+    width: 18px; height: 18px;
+    background: linear-gradient(135deg, #1877f2, #0a5fcf);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: white;
+    box-shadow: 0 2px 8px rgba(24,119,242,0.5);
+  }
+  .profile-handle { color: var(--text2); font-size: 13px; text-decoration: none; }
+  .profile-handle:hover { color: var(--red2); }
+  .profile-category { font-size: 12px; color: var(--red2); margin-top: 3px; font-weight: 600; letter-spacing: 0.5px; }
+
+  .ig-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px; overflow: hidden; margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .ig-stat { background: var(--dark3); padding: 12px 8px; text-align: center; }
+  .ig-stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px; font-weight: 700; color: var(--white); display: block;
+  }
+  .ig-stat-label { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; }
+
+  .ig-bio {
+    font-size: 13px; line-height: 1.65; color: var(--text);
+    margin-bottom: 16px; padding: 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    border-left: 3px solid var(--red);
+  }
+
+  .ig-actions { display: flex; gap: 8px; margin-bottom: 14px; }
+  .ig-btn {
+    flex: 1; padding: 9px 10px;
+    border-radius: 8px; font-size: 13px; font-weight: 700;
+    cursor: pointer; text-align: center; text-decoration: none;
+    transition: all 0.2s; border: none; letter-spacing: 0.5px;
+  }
+  .ig-btn-primary { background: var(--red2); color: white; }
+  .ig-btn-primary:hover { background: var(--red3); transform: translateY(-1px); box-shadow: 0 4px 16px var(--red-glow); }
+  .ig-btn-secondary { background: var(--gray2); color: var(--text); }
+  .ig-btn-secondary:hover { background: var(--gray); }
+
+  /* MINI PRODUCT GRID */
+  .ig-mini-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 3px; border-radius: 8px; overflow: hidden;
+  }
+  .ig-mini-item {
+    aspect-ratio: 1; background: var(--gray);
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .mini-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: var(--dark3);
+    font-size: 10px; color: var(--text2);
+    text-transform: uppercase; letter-spacing: 1px;
+    text-decoration: none; gap: 4px;
+    transition: all 0.3s; padding: 4px; text-align: center;
+    border: 1px solid var(--gray);
+  }
+  .mini-placeholder span { font-size: 20px; }
+  .ig-mini-item:hover .mini-placeholder {
+    background: rgba(204,0,0,0.15);
+    color: var(--red2); border-color: var(--red);
+  }
+
+  /* HERO RIGHT */
+  .hero-right {}
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--red); font-weight: 700; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--red); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 5.5vw, 88px);
+    line-height: 0.93; letter-spacing: 4px; margin-bottom: 24px;
+  }
+  .hero-title .accent { color: var(--red); }
+  .hero-title .outline {
+    -webkit-text-stroke: 2px rgba(255,255,255,0.3);
+    color: transparent;
+  }
+  .hero-subtitle {
+    font-size: 16px; line-height: 1.75; color: var(--text2);
+    margin-bottom: 36px; max-width: 440px;
+    border-left: 3px solid var(--red);
+    padding-left: 16px;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .hero-tag {
+    padding: 6px 14px;
+    background: rgba(204,0,0,0.08);
+    border: 1px solid rgba(204,0,0,0.2);
+    border-radius: 4px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; color: var(--red2);
+  }
+  .hero-cta { display: flex; gap: 14px; align-items: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 15px 32px;
+    background: var(--red2); color: white;
+    text-decoration: none; border-radius: 6px;
+    font-weight: 800; font-size: 13px;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 4px 24px var(--red-glow);
+  }
+  .btn-primary:hover { background: var(--red3); transform: translateY(-2px); box-shadow: 0 8px 32px var(--red-glow); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    border: 2px solid rgba(204,0,0,0.35); color: var(--text);
+    text-decoration: none; border-radius: 6px;
+    font-weight: 600; font-size: 13px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+  .section-inner { max-width: 1120px; margin: 0 auto; }
+  .section-tag {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--red); font-weight: 700; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 4vw, 64px);
+    letter-spacing: 3px; line-height: 1; margin-bottom: 14px;
+  }
+  .section-divider {
+    width: 50px; height: 3px;
+    background: linear-gradient(90deg, var(--red), transparent);
+    margin-bottom: 48px; border-radius: 2px;
+  }
+
+  /* SOBRE */
+  .sobre { background: var(--dark); }
+  .sobre-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 80px; align-items: center;
+  }
+  .sobre-img-wrap {
+    position: relative;
+  }
+  .sobre-logo-display {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .sobre-logo-display::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(204,0,0,0.12) 0%, transparent 70%);
+  }
+  .sobre-logo-display img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    border-radius: 50%;
+    position: relative; z-index: 1;
+    filter: drop-shadow(0 0 40px rgba(204,0,0,0.4));
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 30px rgba(204,0,0,0.3)); }
+    50% { filter: drop-shadow(0 0 60px rgba(204,0,0,0.6)); }
+  }
+  .sobre-ring-outer {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(204,0,0,0.15);
+    animation: rotate-slow 20s linear infinite;
+  }
+  .sobre-ring-outer::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px var(--red);
+  }
+  @keyframes rotate-slow { to { transform: rotate(360deg); } }
+
+  .sobre-text .sobre-intro {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px; font-weight: 600;
+    margin-bottom: 16px; color: var(--white);
+    line-height: 1.3;
+  }
+  .sobre-text p { font-size: 15px; line-height: 1.8; color: var(--text2); margin-bottom: 18px; }
+  .expertise-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .tag {
+    padding: 7px 14px;
+    background: rgba(204,0,0,0.08);
+    border: 1px solid rgba(204,0,0,0.2);
+    border-radius: 4px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--red2);
+  }
+
+  /* SERVICIOS */
+  .servicios { background: var(--black); }
+  .servicios-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .servicio-card {
+    background: var(--dark2);
+    border: 1px solid var(--gray);
+    border-radius: 14px; padding: 28px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s; cursor: default;
+  }
+  .servicio-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .servicio-card:hover { border-color: rgba(204,0,0,0.25); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+  .servicio-card:hover::after { transform: scaleX(1); }
+  .servicio-icon {
+    width: 48px; height: 48px;
+    background: rgba(204,0,0,0.1);
+    border: 1px solid rgba(204,0,0,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 18px;
+  }
+  .servicio-card h3 { font-family: 'Oswald', sans-serif; font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+  .servicio-card p { font-size: 13px; line-height: 1.7; color: var(--text2); }
+  .servicio-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 18px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--red2); text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .servicio-link:hover { gap: 10px; }
+
+  /* GALERÍA */
+  .galeria { background: var(--dark); }
+  .galeria-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 240px 240px;
+    gap: 12px;
+  }
+  .g-item { border-radius: 10px; overflow: hidden; position: relative; cursor: pointer; }
+  .g-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+  .g-item:nth-child(2) { grid-column: span 4; }
+  .g-item:nth-child(3) { grid-column: span 3; }
+  .g-item:nth-child(4) { grid-column: span 3; }
+  .g-item:nth-child(5) { grid-column: span 4; }
+  .g-placeholder {
+    width: 100%; height: 100%;
+    background: var(--dark3);
+    border: 1px solid var(--gray);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px; text-decoration: none;
+    color: var(--text2); transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .g-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.01) 8px, rgba(255,255,255,0.01) 16px);
+  }
+  .g-placeholder:hover {
+    background: rgba(204,0,0,0.1);
+    border-color: rgba(204,0,0,0.3);
+    color: var(--red2);
+  }
+  .g-placeholder .g-icon { font-size: 32px; }
+  .g-item:nth-child(1) .g-placeholder .g-icon { font-size: 52px; }
+  .g-placeholder .g-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* MÉTRICAS */
+  .metricas {
+    background: linear-gradient(180deg, var(--dark2) 0%, var(--black) 100%);
+    padding: 0; border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray);
+  }
+  .metricas-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .metrica-item {
+    padding: 60px 20px; text-align: center;
+    position: relative;
+  }
+  .metrica-item + .metrica-item::before {
+    content: '';
+    position: absolute; left: 0; top: 25%; bottom: 25%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gray), transparent);
+  }
+  .metrica-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 4.5vw, 72px);
+    color: var(--red2); line-height: 1;
+    margin-bottom: 6px; display: block;
+  }
+  .metrica-label {
+    font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--text2); font-weight: 600;
+  }
+
+  /* CONTACTO */
+  .contacto { background: var(--black); }
+  .contacto-header { text-align: center; margin-bottom: 64px; }
+  .contacto-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 14px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px;
+    background: var(--dark2);
+    border: 1px solid var(--gray);
+    border-radius: 10px; text-decoration: none; color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-item:hover { border-color: var(--red); transform: translateX(4px); }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(204,0,0,0.1);
+    border: 1px solid rgba(204,0,0,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-text { font-size: 14px; font-weight: 600; }
+  .contact-sub { font-size: 12px; color: var(--text2); }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text2); }
+  input, textarea, select {
+    background: var(--dark2); border: 1px solid var(--gray);
+    border-radius: 8px; padding: 13px 16px;
+    color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  input:focus, textarea:focus { border-color: var(--red); }
+  textarea { height: 110px; resize: vertical; }
+  .form-submit {
+    width: 100%; padding: 15px;
+    background: var(--red2); color: white; border: none;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s;
+    box-shadow: 0 4px 20px var(--red-glow);
+  }
+  .form-submit:hover { background: var(--red3); transform: translateY(-2px); box-shadow: 0 8px 32px var(--red-glow); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--gray);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 12px; }
+  .footer-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(204,0,0,0.4); }
+  .footer-name { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 3px; color: var(--text2); }
+  .footer-name span { color: var(--red); }
+  .footer-copy { font-size: 12px; color: var(--metal); }
+  .footer-ig a {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 600;
+    transition: color 0.2s;
+  }
+  .footer-ig a:hover { color: var(--red2); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-l { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-l.visible { opacity: 1; transform: none; }
+  .reveal-r { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-r.visible { opacity: 1; transform: none; }
+  .stagger > * { opacity: 0; transform: translateY(28px); transition: opacity 0.5s, transform 0.5s; }
+  .stagger > *.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 80px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-right { order: -1; }
+    .sobre-grid { grid-template-columns: 1fr; }
+    .sobre-logo-display { max-width: 280px; margin: 0 auto; }
+    .servicios-grid { grid-template-columns: 1fr 1fr; }
+    .galeria-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .g-item { grid-column: span 1 !important; grid-row: span 1 !important; height: 200px; }
+    .metricas-inner { grid-template-columns: repeat(2, 1fr); }
+    .contacto-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-brand" href="#inicio">
+    <img class="nav-logo-img" src="assets/instagram/profile.jpg" alt="NFP Master of Metal" onerror="this.style.display='none'">
+    <span class="nav-logo-text">NFP <span>MASTER</span> OF METAL</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Trabajos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-noise"></div>
+  <div class="hero-bg-text">METAL</div>
+  <div class="hero-inner">
+
+    <!-- IG CARD -->
+    <div class="ig-card reveal-l">
+      <div class="ig-card-header">
+        <div class="profile-ring">
+          <img src="assets/instagram/profile.jpg" alt="NFP Master of Metal" onerror="this.style.display='none'">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">
+            NFP Master of Metal
+            <div class="verified-badge">✓</div>
+          </div>
+          <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="profile-handle">@nfpmasterofmetal</a>
+          <div class="profile-category">⚒ Artesanos de la Herrería · Necochea</div>
+        </div>
+      </div>
+
+      <div class="ig-stats">
+        <div class="ig-stat">
+          <span class="ig-stat-num">58</span>
+          <span class="ig-stat-label">Publicaciones</span>
+        </div>
+        <div class="ig-stat">
+          <span class="ig-stat-num">9.5K</span>
+          <span class="ig-stat-label">Seguidores</span>
+        </div>
+        <div class="ig-stat">
+          <span class="ig-stat-num">185</span>
+          <span class="ig-stat-label">Seguidos</span>
+        </div>
+      </div>
+
+      <div class="ig-bio">
+        • Artesanos de la herrería •<br>
+        Hacemos todo a medida.<br>
+        📍 Necochea, Pcia de Bs As.<br>
+        📦 Envíos a todo el país!<br>
+        📩 Consultas por DM
+      </div>
+
+      <div class="ig-actions">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="ig-btn ig-btn-primary">📩 Consultar ahora</a>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="ig-btn ig-btn-secondary">Ver trabajos</a>
+      </div>
+
+      <div class="ig-mini-grid">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="mini-placeholder"><span>🪑</span>Muebles</a>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="mini-placeholder"><span>🪞</span>Espejos</a>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="mini-placeholder"><span>🔥</span>Parrilla</a>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="mini-placeholder"><span>🚪</span>Rejas</a>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="mini-placeholder"><span>🛁</span>Baño</a>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="mini-placeholder"><span>⚙️</span>Más</a>
+      </div>
+    </div>
+
+    <!-- HERO TEXT -->
+    <div class="hero-right reveal-r">
+      <div class="hero-eyebrow">Necochea · Buenos Aires · Argentina</div>
+      <h1 class="hero-title">
+        <span class="outline">NFP</span><br>
+        MASTER<br>
+        <span class="accent">OF METAL</span>
+      </h1>
+      <p class="hero-subtitle">
+        Herrería artesanal a medida. Muebles industriales, accesorios de baño, parrillas, rejas y estructuras metálicas — todo forjado con oficio real en Necochea.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Muebles Industriales</span>
+        <span class="hero-tag">Accesorios de Baño</span>
+        <span class="hero-tag">Parrillas</span>
+        <span class="hero-tag">Rejas</span>
+        <span class="hero-tag">Inoxidable</span>
+        <span class="hero-tag">Envíos nacionales</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="btn-primary">Ver trabajos →</a>
+        <a href="#contacto" class="btn-outline">Pedir presupuesto</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="section-inner">
+    <div class="sobre-grid">
+      <div class="reveal-l">
+        <div class="sobre-logo-display">
+          <div class="sobre-ring-outer"></div>
+          <img src="assets/instagram/profile.jpg" alt="NFP Master of Metal Logo" onerror="this.style.display='none'">
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="section-tag">Quiénes somos</div>
+        <h2 class="section-title">ARTESANOS<br>DE LA HERRERÍA</h2>
+        <div class="section-divider"></div>
+        <p class="sobre-intro">Hacemos todo a medida, desde Necochea para todo el país.</p>
+        <p>Somos artesanos especializados en herrería y metalurgia artesanal. Desde muebles de estilo industrial hasta accesorios para baño, parrillas para asado y estructuras metálicas — si lo imaginás en metal, lo fabricamos.</p>
+        <p>Cada pieza que sale de nuestro taller lleva el sello del trabajo hecho con herramientas reales, materiales de calidad y atención al detalle. No hacemos series: hacemos exactamente lo que cada cliente necesita.</p>
+        <div class="expertise-tags">
+          <span class="tag">Muebles industriales</span>
+          <span class="tag">Accesorios de baño</span>
+          <span class="tag">Accesorios de asado</span>
+          <span class="tag">Rejas y portones</span>
+          <span class="tag">Inoxidable</span>
+          <span class="tag">Madera + hierro</span>
+          <span class="tag">100% a medida</span>
+          <span class="tag">Envíos 🇦🇷</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Lo que fabricamos</div>
+      <h2 class="section-title">SERVICIOS</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="servicios-grid stagger">
+      <div class="servicio-card">
+        <div class="servicio-icon">🪑</div>
+        <h3>Muebles Industriales</h3>
+        <p>Mesas, repisas, carritos de cocina y muebles a medida con estructura de hierro y combinación de madera. Estilo industrial con acabado premium.</p>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="servicio-link">Ver ejemplos →</a>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">🛁</div>
+        <h3>Accesorios de Baño</h3>
+        <p>Toalleros, portarrollos y sets de baño en hierro negro minimalista. Espejos con marco de planchuela a medida. Diseño, funcionalidad y carácter.</p>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="servicio-link">Ver ejemplos →</a>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">🔥</div>
+        <h3>Accesorios para Asado</h3>
+        <p>Parrillas de acero inoxidable, cositas para fogón, pinzas, cucharones y accesorios de asado fabricados a mano. Para el asador exigente.</p>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="servicio-link">Ver ejemplos →</a>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">🚪</div>
+        <h3>Rejas y Portones</h3>
+        <p>Cerramientos, rejas de frente, portones y puntas decorativas. Trabajo clásico de herrería para seguridad y estética de tu propiedad.</p>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="servicio-link">Ver ejemplos →</a>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">🔩</div>
+        <h3>Mesadas de Inoxidable</h3>
+        <p>Mesadas con bacha integrada y estructura de caño galvanizado para cocinas, locales y uso gastronómico. Medidas y configuraciones a pedido.</p>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="servicio-link">Ver ejemplos →</a>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-icon">📦</div>
+        <h3>Envíos a Todo el País</h3>
+        <p>Fabricamos en Necochea y enviamos a cualquier punto de Argentina. Tu pedido llega a donde estés, seguro y en tiempo.</p>
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="servicio-link">Consultar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+  <div class="section-inner">
+    <div class="galeria-intro reveal">
+      <div>
+        <div class="section-tag">Nuestros trabajos</div>
+        <h2 class="section-title">GALERÍA</h2>
+        <div class="section-divider" style="margin-bottom:0"></div>
+      </div>
+      <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="btn-outline">Ver todo en Instagram →</a>
+    </div>
+    <div class="galeria-grid stagger">
+      <div class="g-item">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="g-placeholder">
+          <span class="g-icon">⚒</span>
+          <span class="g-label">Ver todos los trabajos</span>
+        </a>
+      </div>
+      <div class="g-item">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="g-placeholder">
+          <span class="g-icon">🪑</span>
+          <span class="g-label">Muebles industriales</span>
+        </a>
+      </div>
+      <div class="g-item">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="g-placeholder">
+          <span class="g-icon">🛁</span>
+          <span class="g-label">Set de baño</span>
+        </a>
+      </div>
+      <div class="g-item">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="g-placeholder">
+          <span class="g-icon">🔥</span>
+          <span class="g-label">Accesorios de asado</span>
+        </a>
+      </div>
+      <div class="g-item">
+        <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="g-placeholder">
+          <span class="g-icon">🚪</span>
+          <span class="g-label">Rejas y portones</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<section style="padding:0">
+  <div class="metricas">
+    <div class="metricas-inner">
+      <div class="metrica-item reveal">
+        <span class="metrica-num" data-target="9548">0</span>
+        <span class="metrica-label">Seguidores</span>
+      </div>
+      <div class="metrica-item reveal">
+        <span class="metrica-num" data-target="58">0</span>
+        <span class="metrica-label">Trabajos publicados</span>
+      </div>
+      <div class="metrica-item reveal">
+        <span class="metrica-num">100%</span>
+        <span class="metrica-label">Fabricación artesanal</span>
+      </div>
+      <div class="metrica-item reveal">
+        <span class="metrica-num">🇦🇷</span>
+        <span class="metrica-label">Envíos a todo el país</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="section-inner">
+    <div class="contacto-header reveal">
+      <div class="section-tag">Hablemos</div>
+      <h2 class="section-title">PEDÍ TU<br><span style="color:var(--red)">PRESUPUESTO</span></h2>
+      <div class="section-divider" style="margin:16px auto 0"></div>
+    </div>
+    <div class="contacto-grid">
+      <div class="reveal-l">
+        <p style="font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:28px">
+          Contanos tu proyecto. Medidas, materiales, ideas, referencias — cuanto más detalle, mejor. Te respondemos con un presupuesto personalizado sin cargo.
+        </p>
+        <div class="contact-items">
+          <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank" class="contact-item">
+            <div class="contact-icon">📸</div>
+            <div>
+              <div class="contact-text">Instagram</div>
+              <div class="contact-sub">@nfpmasterofmetal · Respuesta rápida</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-text">Taller</div>
+              <div class="contact-sub">Necochea, Pcia de Buenos Aires</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📦</div>
+            <div>
+              <div class="contact-text">Envíos</div>
+              <div class="contact-sub">Todo el territorio argentino</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Tel</label>
+            <input type="tel" placeholder="+54 ...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>¿Qué necesitás fabricar?</label>
+          <select>
+            <option value="">Seleccioná una categoría</option>
+            <option>Mueble industrial (mesa, repisa, carrito)</option>
+            <option>Accesorio de baño (toallero, espejo, portarrollos)</option>
+            <option>Accesorio para asado / parrilla</option>
+            <option>Reja o portón</option>
+            <option>Mesada de inoxidable</option>
+            <option>Otro / a medida</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descripción del proyecto</label>
+          <textarea placeholder="Medidas aproximadas, materiales preferidos, referencias de fotos, ideas..."></textarea>
+        </div>
+        <button class="form-submit" onclick="window.open('https://www.instagram.com/nfpmasterofmetal/','_blank')">
+          ⚒ Enviar consulta por Instagram
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <img class="footer-logo" src="assets/instagram/profile.jpg" alt="NFP" onerror="this.style.display='none'">
+    <span class="footer-name">NFP <span>MASTER OF METAL</span></span>
+  </div>
+  <span class="footer-copy">© 2025 · Herrería Artesanal · Necochea, Buenos Aires</span>
+  <div class="footer-ig">
+    <a href="https://www.instagram.com/nfpmasterofmetal/" target="_blank">📸 @nfpmasterofmetal</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => obs.observe(el));
+
+  // Stagger children
+  document.querySelectorAll('.stagger').forEach(container => {
+    const so = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          Array.from(container.children).forEach((c, i) => setTimeout(() => c.classList.add('visible'), i * 90));
+          so.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    so.observe(container);
+  });
+
+  // Counter
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, t = parseInt(el.dataset.target);
+      if (!t) return;
+      const start = performance.now();
+      const tick = now => {
+        const p = Math.min((now - start) / 1600, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const v = Math.floor(ease * t);
+        el.textContent = v >= 1000 ? (v/1000).toFixed(1)+'K' : v;
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = t >= 1000 ? (t/1000).toFixed(1)+'K' : t;
+      };
+      requestAnimationFrame(tick);
+      co.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => co.observe(el));
+
+  // Parallax hero text
+  const bgText = document.querySelector('.hero-bg-text');
+  window.addEventListener('scroll', () => {
+    if (bgText) bgText.style.transform = `translate(-50%, calc(-50% + ${scrollY * 0.25}px))`;
+  }, { passive: true });
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.borderBottomColor = scrollY > 60 ? 'rgba(204,0,0,0.5)' : 'rgba(204,0,0,0.3)';
+    nav.style.boxShadow = scrollY > 60 ? '0 4px 30px rgba(0,0,0,0.5)' : 'none';
+  }, { passive: true });
+</script>
+</body>
+</html>
